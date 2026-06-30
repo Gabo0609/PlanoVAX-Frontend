@@ -6,7 +6,6 @@ import { VitePWA } from "vite-plugin-pwa";
 export default defineConfig({
   server: {
     host: "0.0.0.0",
-    allowedHosts: ["trash-reliable-component.ngrok-free.dev"],
   },
 
   plugins: [
@@ -22,7 +21,7 @@ export default defineConfig({
         "obra-login2.png",
         "planovax-icon-180.png",
         "planovax-icon-192.png",
-        "planovax-icon-512.png",
+        "planovax-icon-512.png"
       ],
 
       manifest: {
@@ -31,36 +30,32 @@ export default defineConfig({
         short_name: "PlanoVAX",
         description:
           "Aplicación Offline First para gestión de terreno Last Planner System.",
-
         start_url: "/",
         scope: "/",
-
         display: "standalone",
         orientation: "portrait",
-
         theme_color: "#07152d",
         background_color: "#07152d",
-
         icons: [
           {
             src: "/planovax-icon-180.png",
             sizes: "180x180",
             type: "image/png",
-            purpose: "any",
+            purpose: "any"
           },
           {
             src: "/planovax-icon-192.png",
             sizes: "192x192",
             type: "image/png",
-            purpose: "any",
+            purpose: "any"
           },
           {
             src: "/planovax-icon-512.png",
             sizes: "512x512",
             type: "image/png",
-            purpose: "any maskable",
-          },
-        ],
+            purpose: "any maskable"
+          }
+        ]
       },
 
       workbox: {
@@ -68,12 +63,12 @@ export default defineConfig({
         clientsClaim: true,
         skipWaiting: true,
         navigateFallback: "/index.html",
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,json}"],
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,json}"]
       },
 
       devOptions: {
-        enabled: true,
-      },
-    }),
-  ],
+        enabled: true
+      }
+    })
+  ]
 });
