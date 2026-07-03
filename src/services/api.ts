@@ -1,4 +1,4 @@
-const API_URL = "";
+const API_URL = import.meta.env.VITE_API_URL || "";
 
 export type LoginResponse = {
   token: string;
@@ -12,10 +12,13 @@ export type LoginResponse = {
 };
 
 async function request<T>(endpoint: string, options?: RequestInit): Promise<T> {
+  const token = localStorage.getItem("planovax_token");
+
   const response = await fetch(`${API_URL}${endpoint}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(options?.headers || {}),
     },
   });

@@ -13,7 +13,7 @@ import Clima from "../pages/Clima";
 import Reportes from "../pages/Reportes";
 
 function RequireAuth() {
-  const token = localStorage.getItem("token");
+  const token = localStorage.getItem("planovax_token");
 
   if (!token) {
     return <Navigate to="/login" replace />;
@@ -23,7 +23,7 @@ function RequireAuth() {
 }
 
 function RedirectIfAuth() {
-  const token = localStorage.getItem("token");
+  const token = localStorage.getItem("planovax_token");
 
   if (token) {
     return <Navigate to="/dashboard" replace />;
